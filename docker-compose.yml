@@ -1,0 +1,21 @@
+services:
+  ipmi-jviewer:
+    build:
+      context: .
+    container_name: ipmi-jviewer
+    network_mode: bridge
+    restart: unless-stopped
+    ports:
+      - "5900:5900"
+      - "6080:6080"
+    environment:
+      IPMI_HOST: ${IPMI_HOST:-192.168.10.86}
+      IPMI_USER: ${IPMI_USER:-admin}
+      IPMI_PASS: ${IPMI_PASS:-admin}
+      VNC_PASSWORD: ${VNC_PASSWORD:-ChangeMe8}
+      VNC_DISABLE_AUTH: ${VNC_DISABLE_AUTH:-0}
+      KVM_PORT: ${KVM_PORT:-555}
+      XVFB_WHD: ${XVFB_WHD:-1280x1024x24}
+      JVIEWER_LAUNCH_TIMEOUT: ${JVIEWER_LAUNCH_TIMEOUT:-30}
+      AUTO_LAUNCH: ${AUTO_LAUNCH:-0}
+      NOVNC_PORT: ${NOVNC_PORT:-6080}
